@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>NeuroFocus</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            🧠 <span>NeuroFocus</span>
+        </div>
+
+        <button class="nav active"
+                onclick="showPage('home')">
+            🏠 Dashboard
+        </button>
+
+        <button class="nav"
+                onclick="showPage('games')">
+            🎮 Brain Games
+        </button>
+
+        <button class="nav"
+                onclick="showPage('progress')">
+            📈 Progress
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- HOME -->
+
+        <section id="home" class="page active">
+
+            <div class="topbar">
+
+                <div>
+                    <h1>Welcome to NeuroFocus 👋</h1>
+
+                    <p>
+                        Practice your cognitive skills through
+                        interactive games.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span>🎮</span>
+                    <h2 id="totalGames">0</h2>
+                    <p>Games Played</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>🏆</span>
+                    <h2 id="bestScore">0</h2>
+                    <p>Best Score</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>📊</span>
+                    <h2 id="averageScore">0</h2>
+                    <p>Average Score</p>
+                </div>
+
+            </div>
+
+
+            <div class="welcome-card">
+
+                <div>
+
+                    <h2>Ready for today's practice?</h2>
+
+                    <p>
+                        Choose a game and challenge your memory,
+                        attention, reaction and pattern skills.
+                    </p>
+
+                    <button class="primary"
+                            onclick="showPage('games')">
+                        Start Playing →
+                    </button>
+
+                </div>
+
+                <div class="brain">
+                    🧠
+                </div>
+
+            </div>
+
+
+            <h2>Recent Activity</h2>
+
+            <div id="recentGames"
+                 class="recent">
+            </div>
+
+        </section>
+
+
+
+        <!-- GAMES -->
+
+        <section id="games"
+                 class="page">
+
+            <div class="section-title">
+
+                <div>
+
+                    <h1>Brain Games</h1>
+
+                    <p>
+                        Select a game to begin your practice.
+                    </p>
+
+                </div>
+
+                <select id="difficulty">
+
+                    <option value="Easy">
+                        Easy
+                    </option>
+
+                    <option value="Medium">
+                        Medium
+                    </option>
+
+                    <option value="Hard">
+                        Hard
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="game-grid">
+
+                <div class="game-card"
+                     onclick="startGame('NeuroQuest')">
+
+                    <div class="game-icon">🎯</div>
+
+                    <h3>NeuroQuest</h3>
+
+                    <p>
+                        Test your visual attention
+                        by clicking targets.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+
+                <div class="game-card"
+                     onclick="startGame('Memory Path')">
+
+                    <div class="game-icon">🧠</div>
+
+                    <h3>Memory Path</h3>
+
+                    <p>
+                        Remember and repeat
+                        the displayed sequence.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+
+                <div class="game-card"
+                     onclick="startGame('Brain Reflex')">
+
+                    <div class="game-icon">⚡</div>
+
+                    <h3>Brain Reflex</h3>
+
+                    <p>
+                        React quickly when
+                        the target appears.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+
+                <div class="game-card"
+                     onclick="startGame('Pair Up')">
+
+                    <div class="game-icon">🃏</div>
+
+                    <h3>Pair Up</h3>
+
+                    <p>
+                        Find matching pairs
+                        using your memory.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+
+                <div class="game-card"
+                     onclick="startGame('Pattern Builder')">
+
+                    <div class="game-icon">🔷</div>
+
+                    <h3>Pattern Builder</h3>
+
+                    <p>
+                        Remember the correct
+                        visual pattern.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+
+                <div class="game-card"
+                     onclick="startGame('Direction Dash')">
+
+                    <div class="game-icon">🧭</div>
+
+                    <h3>Direction Dash</h3>
+
+                    <p>
+                        Test your attention
+                        using directions.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+
+                <div class="game-card"
+                     onclick="startGame('Brain Sort')">
+
+                    <div class="game-icon">🔄</div>
+
+                    <h3>Brain Sort</h3>
+
+                    <p>
+                        Sort objects according
+                        to the given rule.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+
+                <div class="game-card"
+                     onclick="startGame('Recovery Runner')">
+
+                    <div class="game-icon">🏃</div>
+
+                    <h3>Recovery Runner</h3>
+
+                    <p>
+                        Keep responding to
+                        changing targets.
+                    </p>
+
+                    <button>Play Game</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- GAME SCREEN -->
+
+        <section id="gameScreen"
+                 class="page">
+
+            <button class="back"
+                    onclick="showPage('games')">
+                ← Back to Games
+            </button>
+
+            <div class="game-container">
+
+                <h1 id="gameTitle">
+                    Game
+                </h1>
+
+                <p id="gameInstruction">
+                    Instructions
+                </p>
+
+                <div class="game-info">
+
+                    <span>
+                        Score:
+                        <b id="gameScore">0</b>
+                    </span>
+
+                    <span>
+                        Time:
+                        <b id="gameTime">30</b>
+                    </span>
+
+                </div>
+
+                <div id="gameArea"
+                     class="game-area">
+
+                    <button class="primary"
+                            onclick="beginCurrentGame()">
+                        Start Game
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PROGRESS -->
+
+        <section id="progress"
+                 class="page">
+
+            <h1>Progress Tracking 📈</h1>
+
+            <p>
+                Your scores from previous practice sessions.
+            </p>
+
+            <div class="chart-card">
+
+                <canvas id="progressChart">
+                </canvas>
+
+            </div>
+
+
+            <div class="history">
+
+                <h2>Session History</h2>
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>Game</th>
+                        <th>Difficulty</th>
+                        <th>Score</th>
+                        <th>Accuracy</th>
+                        <th>Date</th>
+                    </tr>
+
+                    </thead>
+
+                    <tbody id="historyBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
